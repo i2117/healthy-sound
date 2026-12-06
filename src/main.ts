@@ -3,7 +3,7 @@ import { AudioEngine } from './browser/audio-engine.ts';
 import { Player } from './browser/player.ts';
 import { startRecording } from './browser/recorder.ts';
 import { saveWav } from './browser/save.ts';
-import { readGain } from './core/gain.ts';
+import { amplitudeToDecibels, readGain } from './core/gain.ts';
 import { timecode, TrackView } from './ui/track-view.ts';
 import type { TrackId } from './browser/audio-messages.ts';
 import type { Recording } from './browser/recorder.ts';
@@ -15,6 +15,9 @@ const get = <ElementType extends HTMLElement = HTMLElement>(id: string) =>
 const button = (id: string) => get<HTMLButtonElement>(id);
 const fileInput = get<HTMLInputElement>('audio-file');
 const gainInput = get<HTMLInputElement>('gain');
+const gainEstimate = get<HTMLOutputElement>('gain-estimate');
+const estimateLabel = gainEstimate.querySelector('span')!;
+const estimateValue = gainEstimate.querySelector('strong')!;
 const fileButton = button('choose-file');
 const recordButton = button('record');
 const recordLabel = get('record-label');
@@ -47,6 +50,7 @@ let timer = 0;
 let runAfterFileSelection = false;
 const remembered: Partial<Record<GainMode, { text: string; value: number }>> = {};
 const decimal = new Intl.NumberFormat('ru-RU', { useGrouping: false, maximumSignificantDigits: 17 });
+const decibels = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
 
 const player = new Player(engine, (playing, progress) => {
   views.forEach((track) => track.setPlayback(playing.includes(track.id), progress));
@@ -105,6 +109,19 @@ function currentGain(): number {
     ? rememberedValue.value : readGain(gainInput.value, gainMode);
 }
 
+function updateGainEstimate() {
+  let change: number | undefined;
+  try {
+    change = amplitudeToDecibels(currentGain());
+  } catch {
+    // Incomplete input has no level estimate.
+  }
+  const label = change !== undefined && change < 0 ? 'Будет ослаблено на' : 'Будет усилено на';
+  const value = change === undefined ? '— дБ' : `${decibels.format(Math.abs(change))} дБ`;
+  if (estimateLabel.textContent !== label) estimateLabel.textContent = label;
+  if (estimateValue.textContent !== value) estimateValue.textContent = value;
+}
+
 function validGain(): number | undefined {
   try {
     const value = currentGain();
@@ -133,11 +150,13 @@ function changeMode(mode: GainMode) {
     : mode === 'power' ? String(Math.log10(gain)).replace('.', ',') : decimal.format(gain);
   remembered[mode] = { text, value: gain };
   gainInput.value = text;
-  gainInput.setAttribute('aria-label', mode === 'power' ? 'Показатель степени 10' : 'Коэффициент усиления');
+  gainInput.setAttribute('aria-label', mode === 'power'
+    ? 'Коэффициент усиления, показатель степени 10' : 'Коэффициент усиления');
   gainInput.removeAttribute('aria-invalid');
   get('gain-prefix').hidden = mode === 'number';
   modeButtons.number.setAttribute('aria-pressed', String(mode === 'number'));
   modeButtons.power.setAttribute('aria-pressed', String(mode === 'power'));
+  updateGainEstimate();
   if (status.dataset.kind === 'error') setStatus();
 }
 
@@ -264,6 +283,7 @@ gainInput.addEventListener('input', () => {
   delete remembered[gainMode];
   if (gainInput.hasAttribute('aria-invalid')) setStatus();
   gainInput.removeAttribute('aria-invalid');
+  updateGainEstimate();
 });
 amplifyButton.addEventListener('click', () => {
   const gain = validGain();
@@ -320,3 +340,4 @@ window.addEventListener('pagehide', () => {
   syncControls();
 });
 syncControls();
+updateGainEstimate();

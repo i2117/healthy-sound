@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#121621">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Усиление, инверсия и сложение аудиодорожек на устройстве.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <title>Фазовая лаборатория</title>
+    <title>Сила волны</title>
   </head>
   <body>
     <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,10 +24,16 @@
     <header class="topbar">
       <div class="topbar-inner">
         <h1 class="brand">
-          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-wave"/></svg></span>
-          <span>Фазовая лаборатория</span>
+          <img class="brand-mark" src="/favicon.svg" width="40" height="40" alt="">
+          <span>Сила волны</span>
         </h1>
-        <span class="privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> Аудио остаётся на устройстве</span>
+        <div class="topbar-actions">
+          <span class="privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> Аудио остаётся на устройстве</span>
+          <button id="run-all" class="button primary" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-bolt"/></svg>
+            Выполнить всё
+          </button>
+        </div>
       </div>
     </header>
 
@@ -61,16 +67,23 @@
           </div>
           <div class="gain">
             <div class="gain-top">
-              <label for="gain">Коэффициент</label>
+              <label for="gain">Коэффициент усиления</label>
               <div class="mode-control" role="group" aria-label="Формат коэффициента">
                 <button id="mode-number" type="button" aria-pressed="false">Число</button>
                 <button id="mode-power" type="button" aria-pressed="true">Степень 10</button>
               </div>
             </div>
-            <div id="gain-field" class="gain-field">
-              <span id="gain-prefix" class="gain-prefix" aria-hidden="true">10 <span>^</span></span>
-              <input id="gain" type="text" inputmode="decimal" value="37" autocomplete="off" spellcheck="false"
-                aria-label="Показатель степени 10">
+            <div class="gain-values">
+              <div class="gain-field">
+                <span id="gain-prefix" class="gain-prefix" aria-hidden="true">10 <span>^</span></span>
+                <input id="gain" type="text" inputmode="decimal" value="37" autocomplete="off" spellcheck="false"
+                  aria-label="Коэффициент усиления, показатель степени 10" aria-describedby="gain-estimate">
+              </div>
+              <output id="gain-estimate" class="gain-estimate" for="gain"
+                title="Изменение уровня дорожки до ослабления при прослушивании">
+                <span>Будет усилено на</span>
+                <strong>740 дБ</strong>
+              </output>
             </div>
           </div>
           <button id="amplify" class="button secondary action" type="button" disabled>
@@ -97,20 +110,26 @@
         </section>
       </div>
 
-      <div class="workflow-footer">
-        <button id="run-all" class="button primary" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#icon-bolt"/></svg>
-          Выполнить всё
-        </button>
-        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
-      </div>
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <section class="listening-note" aria-labelledby="listening-heading">
+        <h2 id="listening-heading">Почему скачанная дорожка может хрипеть</h2>
+        <p>В приложении проигрыватель равномерно ослабляет усиленную дорожку перед выводом звука, если её пик превышает 0,5. Это сохраняет форму волны и позволяет проиграть её без срезания пиков.</p>
+        <p>В файл WAV 32-bit float записывается полное усиление. Если обычный плеер срезает отсчёты за пределами ±1, это слышно как хрип или треск. RMS и уровень в дБFS показывают значения дорожки до ослабления при прослушивании.</p>
+      </section>
     </main>
 
     <template id="track-template">
       <article class="track">
         <div class="track-heading">
           <h3></h3>
-          <div class="track-rms"><abbr title="Среднеквадратичная амплитуда">RMS</abbr><output>—</output></div>
+          <div class="track-metrics">
+            <div class="track-metric"><abbr title="Среднеквадратичная амплитуда">RMS</abbr><output class="track-rms" aria-live="off">—</output></div>
+            <div class="track-metric">
+              <output class="track-level" aria-live="off">—</output>
+              <abbr title="Уровень RMS относительно полной шкалы. RMS = 1 соответствует 0 дБFS">дБFS</abbr>
+            </div>
+          </div>
         </div>
         <div class="waveform">
           <canvas role="img"></canvas>

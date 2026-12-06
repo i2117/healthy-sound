@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readGain } from '../src/core/gain.ts';
+import { amplitudeToDecibels, readGain } from '../src/core/gain.ts';
 import { amplify, invert, invertSummary, mix, pcm, summarize } from '../src/core/pcm.ts';
 import { decodeFloatWav, encodeFloatWav } from '../src/core/wav.ts';
 
@@ -13,6 +13,13 @@ test('gain accepts powers, decimal comma and scientific notation', () => {
   for (const input of ['0', '-1', '1e999', '3x', '']) {
     assert.throws(() => readGain(input, 'number'), /коэффициент/);
   }
+});
+
+test('amplitude in decibels handles unity, silence, and extreme gain', () => {
+  assert.equal(amplitudeToDecibels(1), 0);
+  assert.equal(amplitudeToDecibels(0), -Infinity);
+  assert.equal(amplitudeToDecibels(readGain('37', 'power')), 740);
+  assert.equal(amplitudeToDecibels(0.1), -20);
 });
 
 test('stereo gain and inversion cancel exactly at 1e37 after WAV round trip', () => {

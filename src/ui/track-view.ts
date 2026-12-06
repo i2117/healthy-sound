@@ -1,8 +1,10 @@
+import { amplitudeToDecibels } from '../core/gain.ts';
 import type { TrackSummary } from '../core/pcm.ts';
 import type { TrackId } from '../browser/audio-messages.ts';
 
 const number = new Intl.NumberFormat('ru-RU', { maximumSignificantDigits: 6 });
 const scientific = new Intl.NumberFormat('ru-RU', { notation: 'scientific', maximumSignificantDigits: 6 });
+const decibels = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2, signDisplay: 'exceptZero' });
 
 export function timecode(seconds: number): string {
   const whole = Math.floor(seconds);
@@ -20,7 +22,8 @@ function plot(canvas: HTMLCanvasElement, summary: TrackSummary | undefined) {
   canvas.height = Math.round(height * ratio);
   context.scale(ratio, ratio);
 
-  context.strokeStyle = '#263148';
+  const style = getComputedStyle(canvas);
+  context.strokeStyle = style.getPropertyValue('--wave-grid').trim();
   context.lineWidth = 1;
   context.beginPath();
   for (let step = 1; step < 8; step++) {
@@ -32,11 +35,11 @@ function plot(canvas: HTMLCanvasElement, summary: TrackSummary | undefined) {
 
   const laneCount = summary?.wave.length ?? 1;
   const laneHeight = height / laneCount;
-  const color = getComputedStyle(canvas).color;
+  const color = style.color;
   for (let index = 0; index < laneCount; index++) {
     const lane = summary?.wave[index];
     const center = Math.floor((index + 0.5) * laneHeight) + 0.5;
-    context.strokeStyle = summary?.peak === 0 ? color : '#43516b';
+    context.strokeStyle = summary?.peak === 0 ? color : style.getPropertyValue('--wave-axis').trim();
     context.beginPath();
     context.moveTo(0, center);
     context.lineTo(width, center);
@@ -64,6 +67,7 @@ export class TrackView {
   readonly play: HTMLButtonElement;
   readonly save: HTMLButtonElement;
   private rms: HTMLOutputElement;
+  private level: HTMLOutputElement;
   private canvas: HTMLCanvasElement;
   private time: HTMLElement;
   private format: HTMLElement;
@@ -76,7 +80,8 @@ export class TrackView {
     this.article = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
     this.article.dataset.track = id;
     this.article.querySelector('h3')!.textContent = title;
-    this.rms = this.article.querySelector('output')!;
+    this.rms = this.article.querySelector('.track-rms')!;
+    this.level = this.article.querySelector('.track-level')!;
     this.canvas = this.article.querySelector('canvas')!;
     this.time = this.article.querySelector('.track-time')!;
     this.format = this.article.querySelector('.track-format')!;
@@ -88,6 +93,7 @@ export class TrackView {
     this.save.title = `Сохранить WAV: ${title}`;
     this.save.setAttribute('aria-label', this.save.title);
     this.rms.setAttribute('aria-label', `RMS: ${title}`);
+    this.level.setAttribute('aria-label', `Уровень RMS в дБFS · ${title}`);
     parent.append(this.article);
     const observer = new ResizeObserver(() => plot(this.canvas, this.summary));
     observer.observe(this.canvas);
@@ -101,6 +107,9 @@ export class TrackView {
       ? scientific.format(rms)
       : number.format(rms)) : '—';
     this.rms.title = summary ? String(rms) : '';
+    const level = amplitudeToDecibels(rms);
+    this.level.textContent = summary ? (rms === 0 ? '−∞' : decibels.format(level)) : '—';
+    this.level.title = summary ? `${this.level.textContent} дБFS` : '';
     const channels = summary?.channelCount === 1 ? 'моно' : summary?.channelCount === 2 ? 'стерео'
       : `${summary?.channelCount} кан.`;
     this.format.textContent = summary ? `${number.format(summary.sampleRate / 1000)} кГц · ${channels}` : '';

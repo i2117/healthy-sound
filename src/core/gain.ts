@@ -3,6 +3,10 @@ export type GainMode = 'number' | 'power';
 const numeric = /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i;
 const explicitPower = /^10\s*\^\s*/;
 
+export function amplitudeToDecibels(amplitude: number): number {
+  return 20 * Math.log10(amplitude);
+}
+
 export function readGain(raw: string, mode: GainMode): number {
   const text = raw.trim().replace('−', '-');
   const asPower = mode === 'power' || explicitPower.test(text);
