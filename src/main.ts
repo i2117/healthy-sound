@@ -5,7 +5,7 @@ import { Player } from './browser/player.ts';
 import { startRecording } from './browser/recorder.ts';
 import { saveWav } from './browser/save.ts';
 import { amplitudeToDecibels, readGain } from './core/gain.ts';
-import { setupPalettePicker } from './ui/palette-picker.ts';
+import { setupPaletteLightening, setupPalettePicker } from './ui/palette-picker.ts';
 import { timecode, TrackView } from './ui/track-view.ts';
 import type { TrackId } from './browser/audio-messages.ts';
 import type { Recording } from './browser/recorder.ts';
@@ -40,9 +40,11 @@ const tracks = {
   result: new TrackView('result', 'Результат', get('result-slot')),
 } satisfies Record<TrackId, TrackView>;
 const views = Object.values(tracks);
-setupPalettePicker(get('palette-picker'), () => {
+function redrawWaveforms() {
   views.forEach((track) => track.redrawWaveform());
-});
+}
+setupPaletteLightening(get<HTMLInputElement>('palette-lightening'), get('palette-lightening-value'), redrawWaveforms);
+setupPalettePicker(get('palette-picker'), redrawWaveforms);
 const exportSuffix: Record<TrackId, string> = {
   source: 'исходное', boosted: 'усиленное', inverted: 'усиленное-инвертированное', result: 'результат',
 };

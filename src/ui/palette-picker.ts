@@ -110,3 +110,31 @@ export function setupPalettePicker(picker: HTMLElement, onChange: () => void): v
   menu.append(...options);
   applyPalette();
 }
+
+export function setupPaletteLightening(slider: HTMLInputElement, readout: HTMLElement, onChange: () => void): void {
+  const key = 'healthy-sound.palette-lightening';
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved && /^\d{1,3}$/.test(saved) && Number(saved) <= Number(slider.max)) slider.value = saved;
+  } catch {
+    // Use the default if the browser blocks storage.
+  }
+
+  function applyLightening() {
+    const percentage = `${slider.value}%`;
+    document.documentElement.style.setProperty('--palette-lightening', String(slider.valueAsNumber / 100));
+    readout.textContent = percentage;
+    slider.setAttribute('aria-valuetext', percentage);
+    onChange();
+  }
+
+  slider.addEventListener('input', applyLightening);
+  slider.addEventListener('change', () => {
+    try {
+      localStorage.setItem(key, slider.value);
+    } catch {
+      // The choice still applies to the current page.
+    }
+  });
+  applyLightening();
+}

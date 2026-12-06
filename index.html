@@ -30,25 +30,32 @@
           <svg class="brand-mark icon" width="40" height="40" aria-hidden="true"><use href="#icon-brand"/></svg>
           <span>Сила волны</span>
         </h1>
-        <div id="palette-picker" class="palette-picker">
-          <button class="palette-trigger" type="button" aria-haspopup="menu" aria-expanded="false"
-            aria-controls="palette-menu" aria-labelledby="palette-caption palette-value">
-            <span id="palette-caption">Палитра</span>
-            <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span id="palette-value" lang="en">Alpine Meadow</span>
-            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
-          </button>
-          <div id="palette-menu" class="palette-menu" role="menu" aria-labelledby="palette-caption" hidden></div>
-          <template id="palette-option-template">
-            <button class="palette-option" type="button" role="menuitemradio" tabindex="-1" aria-checked="false">
+        <div class="palette-controls">
+          <div id="palette-picker" class="palette-picker">
+            <button class="palette-trigger" type="button" aria-haspopup="menu" aria-expanded="false"
+              aria-controls="palette-menu" aria-labelledby="palette-caption palette-value">
+              <span id="palette-caption">Палитра</span>
               <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="palette-option-label">
-                <span class="palette-name" lang="en"></span>
-                <span class="palette-translation"></span>
-              </span>
-              <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+              <span id="palette-value" lang="en">Alpine Meadow</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
             </button>
-          </template>
+            <div id="palette-menu" class="palette-menu" role="menu" aria-labelledby="palette-caption" hidden></div>
+            <template id="palette-option-template">
+              <button class="palette-option" type="button" role="menuitemradio" tabindex="-1" aria-checked="false">
+                <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="palette-option-label">
+                  <span class="palette-name" lang="en"></span>
+                  <span class="palette-translation"></span>
+                </span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+              </button>
+            </template>
+          </div>
+          <div class="palette-lightening">
+            <label for="palette-lightening">Высветление</label>
+            <input id="palette-lightening" type="range" min="0" max="100" value="100" aria-valuetext="100%">
+            <span id="palette-lightening-value" aria-hidden="true">100%</span>
+          </div>
         </div>
         <div class="topbar-actions">
           <span class="privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> Аудио остаётся на устройстве</span>

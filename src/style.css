@@ -8,11 +8,12 @@
   --muted: color-mix(in srgb, var(--palette-text) 82%, black);
   --accent: color-mix(in srgb, var(--palette-primary) 55%, black);
   --accent-deep: color-mix(in srgb, var(--palette-primary) 45%, black);
-  --accent-wash: color-mix(in srgb, var(--palette-primary) 24%, var(--surface));
-  --accent-hover: color-mix(in srgb, var(--palette-primary) 36%, var(--surface));
-  --surface: color-mix(in srgb, var(--palette-background) 42%, white);
-  --inset: color-mix(in srgb, var(--palette-secondary) 20%, var(--surface));
-  --secondary-fill: color-mix(in srgb, var(--palette-secondary) 33%, var(--surface));
+  --palette-lightening: 1;
+  --accent-wash: color-mix(in srgb, var(--palette-primary) calc(54% - 30% * var(--palette-lightening)), var(--surface));
+  --accent-hover: color-mix(in srgb, var(--palette-primary) calc(66% - 30% * var(--palette-lightening)), var(--surface));
+  --surface: color-mix(in srgb, white calc(58% * var(--palette-lightening)), var(--palette-background));
+  --inset: color-mix(in srgb, var(--palette-secondary) calc(42% - 22% * var(--palette-lightening)), var(--surface));
+  --secondary-fill: color-mix(in srgb, var(--surface) calc(67% * var(--palette-lightening)), var(--palette-secondary));
   --line: color-mix(in srgb, var(--palette-secondary) 74%, var(--surface));
   --line-strong: color-mix(in srgb, var(--palette-text) 72%, var(--surface));
   --wave-grid: var(--line);
@@ -79,13 +80,16 @@ button:focus-visible, input:focus-visible {
   color: black;
   stroke-width: 2.1;
 }
-.palette-picker {
+.palette-controls {
   grid-area: palette;
   justify-self: center;
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
   font-size: .85rem;
 }
+.palette-picker { position: relative; flex: 0 0 auto; min-width: 0; }
 .palette-trigger {
   display: flex;
   align-items: center;
@@ -150,6 +154,27 @@ button:focus-visible, input:focus-visible {
 .palette-option:focus-visible { outline-offset: -2px; }
 .palette-option .icon { width: 15px; height: 15px; visibility: hidden; }
 .palette-option[aria-checked="true"] .icon { visibility: visible; }
+.palette-lightening {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 90px) 4ch;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--inset);
+  font-weight: 650;
+}
+.palette-lightening input {
+  width: 100%;
+  min-height: 28px;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#palette-lightening-value { text-align: end; font-variant-numeric: tabular-nums; }
 .topbar-actions {
   grid-area: actions;
   display: flex;
@@ -494,6 +519,13 @@ button:focus-visible, input:focus-visible {
   .step { padding-block: 13px; }
   .waveform { height: 49px; }
 }
+@media (max-width: 1250px) {
+  .topbar-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "palette palette";
+    row-gap: 8px;
+  }
+}
 @media (max-width: 899px) {
   .steps { grid-template-columns: 1fr; }
   .workspace { max-width: 640px; }
@@ -504,13 +536,10 @@ button:focus-visible, input:focus-visible {
   .privacy { display: none; }
 }
 @media (max-width: 630px) {
-  .topbar-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand actions" "palette palette";
-    row-gap: 8px;
-  }
-  .palette-picker { justify-self: stretch; }
-  .palette-trigger { min-height: 37px; }
+  .palette-controls { justify-self: stretch; flex-wrap: wrap; }
+  .palette-picker, .palette-lightening { flex: 1 1 16rem; }
+  .palette-trigger, .palette-lightening { min-height: 38px; }
+  .palette-lightening { grid-template-columns: auto minmax(0, 1fr) 4ch; }
   .palette-menu { width: 100%; }
   .brand { font-size: 1.23rem; gap: 7px; }
   .brand-mark.icon { width: 32px; height: 32px; border-radius: 9px; }
