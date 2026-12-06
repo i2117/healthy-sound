@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F5F1E8">
+    <meta name="theme-color" content="#F7F3E6">
     <meta name="description" content="Усиление, инверсия и сложение аудиодорожек на устройстве.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <title>Сила волны</title>
@@ -19,7 +19,9 @@
       <symbol id="icon-merge" viewBox="0 0 24 24"><path d="M4 6h3c4 0 5 6 9 6h4M4 18h3c4 0 5-6 9-6m1-3 3 3-3 3"/></symbol>
       <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
       <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6z"/></symbol>
-      <symbol id="icon-brand" viewBox="0 0 40 40"><path d="M7 21h5l3-6 4 13 5-17 4 12 2-2h3"/></symbol>
+      <symbol id="icon-brand" viewBox="0 0 40 40"><path d="M6 20h2c4 0 4-9 8-9s4 18 8 18 4-9 8-9h2"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     </svg>
 
     <header class="topbar">
@@ -28,22 +30,26 @@
           <svg class="brand-mark icon" width="40" height="40" aria-hidden="true"><use href="#icon-brand"/></svg>
           <span>Сила волны</span>
         </h1>
-        <label class="palette-picker" for="palette">
-          <span>Палитра</span>
-          <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <select id="palette">
-            <option value="sage-sand">Sage &amp; Sand</option>
-            <option value="olive-garden">Olive Garden</option>
-            <option value="warm-clay">Warm Clay</option>
-            <option value="forest-mist">Forest Mist</option>
-            <option value="coastal-earth">Coastal Earth</option>
-            <option value="honey-moss">Honey &amp; Moss</option>
-            <option value="nordic-nature">Nordic Nature</option>
-            <option value="terracotta-sage">Terracotta &amp; Sage</option>
-            <option value="mushroom-fern">Mushroom &amp; Fern</option>
-            <option value="apricot-meadow">Apricot Meadow</option>
-          </select>
-        </label>
+        <div id="palette-picker" class="palette-picker">
+          <button class="palette-trigger" type="button" aria-haspopup="menu" aria-expanded="false"
+            aria-controls="palette-menu" aria-labelledby="palette-caption palette-value">
+            <span id="palette-caption">Палитра</span>
+            <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="palette-value" lang="en">Alpine Meadow</span>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </button>
+          <div id="palette-menu" class="palette-menu" role="menu" aria-labelledby="palette-caption" hidden></div>
+          <template id="palette-option-template">
+            <button class="palette-option" type="button" role="menuitemradio" tabindex="-1" aria-checked="false">
+              <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="palette-option-label">
+                <span class="palette-name" lang="en"></span>
+                <span class="palette-translation"></span>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+            </button>
+          </template>
+        </div>
         <div class="topbar-actions">
           <span class="privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> Аудио остаётся на устройстве</span>
           <button id="run-all" class="button primary" type="button">

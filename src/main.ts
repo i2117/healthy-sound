@@ -5,6 +5,7 @@ import { Player } from './browser/player.ts';
 import { startRecording } from './browser/recorder.ts';
 import { saveWav } from './browser/save.ts';
 import { amplitudeToDecibels, readGain } from './core/gain.ts';
+import { setupPalettePicker } from './ui/palette-picker.ts';
 import { timecode, TrackView } from './ui/track-view.ts';
 import type { TrackId } from './browser/audio-messages.ts';
 import type { Recording } from './browser/recorder.ts';
@@ -32,26 +33,6 @@ const status = get('status');
 const sourceLabel = get('source-label');
 const engine = new AudioEngine();
 
-const palettePicker = get<HTMLSelectElement>('palette');
-const root = document.documentElement;
-const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
-const paletteStorageKey = 'healthy-sound.palette';
-
-function applyPalette(palette: string) {
-  root.dataset.palette = palette;
-  themeColor.content = getComputedStyle(root).getPropertyValue('--palette-background').trim();
-}
-
-try {
-  const saved = localStorage.getItem(paletteStorageKey);
-  if (saved && Array.from(palettePicker.options).some((option) => option.value === saved)) {
-    palettePicker.value = saved;
-  }
-} catch {
-  // The picker can still be used when the browser blocks storage.
-}
-applyPalette(palettePicker.value);
-
 const tracks = {
   source: new TrackView('source', 'Исходное аудио', get('source-slot')),
   boosted: new TrackView('boosted', 'Усиленное аудио', get('pair-slot')),
@@ -59,15 +40,8 @@ const tracks = {
   result: new TrackView('result', 'Результат', get('result-slot')),
 } satisfies Record<TrackId, TrackView>;
 const views = Object.values(tracks);
-palettePicker.addEventListener('change', () => {
-  const palette = palettePicker.value;
-  applyPalette(palette);
+setupPalettePicker(get('palette-picker'), () => {
   views.forEach((track) => track.redrawWaveform());
-  try {
-    localStorage.setItem(paletteStorageKey, palette);
-  } catch {
-    // Keep the active palette for the current page.
-  }
 });
 const exportSuffix: Record<TrackId, string> = {
   source: 'исходное', boosted: 'усиленное', inverted: 'усиленное-инвертированное', result: 'результат',

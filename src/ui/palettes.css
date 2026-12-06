@@ -1,69 +1,70 @@
-:root {
-  --palette-primary: #87977D;
-  --palette-secondary: #D9CBB5;
-  --palette-background: #F5F1E8;
-  --palette-text: #555F4D;
+:root,
+[data-palette="alpine-meadow"] {
+  --palette-primary: #789B72;
+  --palette-secondary: #E5C66F;
+  --palette-background: #F7F3E6;
+  --palette-text: #526B50;
 }
 
-:root[data-palette="olive-garden"] {
-  --palette-primary: #777C50;
-  --palette-secondary: #B7AD8C;
-  --palette-background: #F2EDE1;
-  --palette-text: #414936;
+[data-palette="wildflower"] {
+  --palette-primary: #9A9B70;
+  --palette-secondary: #D99A91;
+  --palette-background: #FAF2E9;
+  --palette-text: #695C53;
 }
 
-:root[data-palette="warm-clay"] {
-  --palette-primary: #B77961;
-  --palette-secondary: #D8BCA5;
-  --palette-background: #F6F0E8;
-  --palette-text: #795B4C;
+[data-palette="citrus-grove"] {
+  --palette-primary: #8C9B55;
+  --palette-secondary: #E6A653;
+  --palette-background: #FFF5E5;
+  --palette-text: #5E6745;
 }
 
-:root[data-palette="forest-mist"] {
-  --palette-primary: #657C6B;
-  --palette-secondary: #A9B5A2;
-  --palette-background: #F1F0E7;
-  --palette-text: #45564A;
+[data-palette="ocean-bloom"] {
+  --palette-primary: #639B91;
+  --palette-secondary: #E6B8A5;
+  --palette-background: #F2F7F1;
+  --palette-text: #4D6965;
 }
 
-:root[data-palette="coastal-earth"] {
-  --palette-primary: #8C9A91;
-  --palette-secondary: #C5B8A5;
-  --palette-background: #F3EDE4;
-  --palette-text: #6D7770;
+[data-palette="golden-valley"] {
+  --palette-primary: #8B9860;
+  --palette-secondary: #D9B45F;
+  --palette-background: #F8F2E4;
+  --palette-text: #62664A;
 }
 
-:root[data-palette="honey-moss"] {
-  --palette-primary: #A18A55;
-  --palette-secondary: #C6B88E;
-  --palette-background: #F5F0E3;
-  --palette-text: #66704F;
+[data-palette="botanical-dream"] {
+  --palette-primary: #829B82;
+  --palette-secondary: #C9A6B5;
+  --palette-background: #F5F1E9;
+  --palette-text: #5D6B5D;
 }
 
-:root[data-palette="nordic-nature"] {
-  --palette-primary: #89958A;
-  --palette-secondary: #C5C1B4;
-  --palette-background: #F4F2EC;
-  --palette-text: #656C60;
+[data-palette="tropical-garden"] {
+  --palette-primary: #6F9B78;
+  --palette-secondary: #D6A96B;
+  --palette-background: #F5F3E7;
+  --palette-text: #4F6652;
 }
 
-:root[data-palette="terracotta-sage"] {
-  --palette-primary: #B87965;
-  --palette-secondary: #89927B;
-  --palette-background: #F4EDE3;
-  --palette-text: #65564B;
+[data-palette="sunset-meadow"] {
+  --palette-primary: #89966D;
+  --palette-secondary: #D58C78;
+  --palette-background: #FBF0E5;
+  --palette-text: #655B4F;
 }
 
-:root[data-palette="mushroom-fern"] {
-  --palette-primary: #8E8879;
-  --palette-secondary: #A3A88B;
-  --palette-background: #F1EDE5;
-  --palette-text: #5E6653;
+[data-palette="blue-mountain"] {
+  --palette-primary: #77999A;
+  --palette-secondary: #D6BD91;
+  --palette-background: #F1F5EF;
+  --palette-text: #506A6C;
 }
 
-:root[data-palette="apricot-meadow"] {
-  --palette-primary: #C58F73;
-  --palette-secondary: #D6C5A9;
-  --palette-background: #F8F1E8;
-  --palette-text: #8A7862;
+[data-palette="spring-awakening"] {
+  --palette-primary: #8CA66F;
+  --palette-secondary: #E4B4A0;
+  --palette-background: #FAF5E9;
+  --palette-text: #596B4D;
 }
