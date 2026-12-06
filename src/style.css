@@ -72,13 +72,9 @@ button:focus-visible, input:focus-visible {
   font-weight: 750;
   letter-spacing: -.04em;
 }
-.brand-mark.icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--palette-primary);
-  color: black;
-  stroke-width: 2.1;
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
 }
 .palette-controls {
   grid-area: palette;
@@ -542,7 +538,7 @@ button:focus-visible, input:focus-visible {
   .palette-lightening { grid-template-columns: auto minmax(0, 1fr) 4ch; }
   .palette-menu { width: 100%; }
   .brand { font-size: 1.23rem; gap: 7px; }
-  .brand-mark.icon { width: 32px; height: 32px; border-radius: 9px; }
+  .brand-mark { width: 32px; height: 32px; }
   .primary { min-height: 38px; padding-inline: 8px; }
 }
 @media (max-width: 350px) {
