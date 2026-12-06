@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121621">
+    <meta name="description" content="Усиление, инверсия и сложение аудиодорожек на устройстве.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <title>Фазовая лаборатория</title>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="icon-merge" viewBox="0 0 24 24"><path d="M4 6h3c4 0 5 6 9 6h4M4 18h3c4 0 5-6 9-6m1-3 3 3-3 3"/></symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6z"/></symbol>
+    </svg>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <h1 class="brand">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-wave"/></svg></span>
+          <span>Фазовая лаборатория</span>
+        </h1>
+        <span class="privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> Аудио остаётся на устройстве</span>
+      </div>
+    </header>
+
+    <main class="workspace" aria-label="Обработка аудио">
+      <div class="steps">
+        <section class="step" aria-labelledby="import-heading">
+          <div class="step-heading">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h2 id="import-heading">Открыть аудио</h2>
+          </div>
+          <input id="audio-file" type="file" accept="audio/*,.m4a,.wav,.mp3,.flac,.ogg,.opus,.aif,.aiff,.webm" hidden>
+          <button id="choose-file" class="file-drop" type="button">
+            <span class="file-icon"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg></span>
+            <span class="file-title">Выбрать файл</span>
+            <span class="file-hint">или перетащите его сюда</span>
+            <span class="file-formats">M4A · WAV · MP3 · FLAC · Ogg</span>
+          </button>
+          <button id="record" class="button secondary record" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg>
+            <span id="record-label">Записать с микрофона</span>
+            <span id="record-time" class="record-time" hidden></span>
+          </button>
+          <p id="source-label" class="source-label" hidden></p>
+          <div class="tracks" id="source-slot"></div>
+        </section>
+
+        <section class="step step-gain" aria-labelledby="gain-heading">
+          <div class="step-heading">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h2 id="gain-heading">Усиление аудио</h2>
+          </div>
+          <div class="gain">
+            <div class="gain-top">
+              <label for="gain">Коэффициент</label>
+              <div class="mode-control" role="group" aria-label="Формат коэффициента">
+                <button id="mode-number" type="button" aria-pressed="false">Число</button>
+                <button id="mode-power" type="button" aria-pressed="true">Степень 10</button>
+              </div>
+            </div>
+            <div id="gain-field" class="gain-field">
+              <span id="gain-prefix" class="gain-prefix" aria-hidden="true">10 <span>^</span></span>
+              <input id="gain" type="text" inputmode="decimal" value="37" autocomplete="off" spellcheck="false"
+                aria-label="Показатель степени 10">
+            </div>
+          </div>
+          <button id="amplify" class="button secondary action" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-wave"/></svg>
+            Усилить и инвертировать
+          </button>
+          <div class="tracks" id="pair-slot"></div>
+          <button id="play-pair" class="button pair" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+            <span>Воспроизвести обе</span>
+          </button>
+        </section>
+
+        <section class="step step-result" aria-labelledby="mix-heading">
+          <div class="step-heading">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h2 id="mix-heading">Объединение аудио</h2>
+          </div>
+          <button id="combine" class="button secondary action" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-merge"/></svg>
+            Объединить аудио
+          </button>
+          <div class="tracks" id="result-slot"></div>
+        </section>
+      </div>
+
+      <div class="workflow-footer">
+        <button id="run-all" class="button primary" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-bolt"/></svg>
+          Выполнить всё
+        </button>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </main>
+
+    <template id="track-template">
+      <article class="track">
+        <div class="track-heading">
+          <h3></h3>
+          <div class="track-rms"><abbr title="Среднеквадратичная амплитуда">RMS</abbr><output>—</output></div>
+        </div>
+        <div class="waveform">
+          <canvas role="img"></canvas>
+          <div class="playhead" hidden></div>
+        </div>
+        <div class="track-controls">
+          <button class="icon-button play" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+          </button>
+          <span class="track-time">—</span>
+          <span class="track-format"></span>
+          <button class="icon-button save" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
