@@ -95,7 +95,7 @@ export class TrackView {
     this.rms.setAttribute('aria-label', `RMS: ${title}`);
     this.level.setAttribute('aria-label', `Уровень RMS в дБFS · ${title}`);
     parent.append(this.article);
-    const observer = new ResizeObserver(() => plot(this.canvas, this.summary));
+    const observer = new ResizeObserver(() => this.redrawWaveform());
     observer.observe(this.canvas);
     this.setSummary(undefined);
   }
@@ -118,7 +118,11 @@ export class TrackView {
     this.canvas.setAttribute('aria-label', caption);
     this.canvas.title = summary ? `${caption}. Пиковая амплитуда ±${scientific.format(summary.peak)}` : caption;
     this.setPlayback(false, 0);
-    plot(this.canvas, summary);
+    this.redrawWaveform();
+  }
+
+  redrawWaveform(): void {
+    plot(this.canvas, this.summary);
   }
 
   setPlayback(active: boolean, progress: number): void {
