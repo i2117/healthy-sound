@@ -9,6 +9,16 @@ const palettes = [
   { id: 'sunset-meadow', name: 'Sunset Meadow', translation: 'Закатный луг' },
   { id: 'blue-mountain', name: 'Blue Mountain', translation: 'Голубые горы' },
   { id: 'spring-awakening', name: 'Spring Awakening', translation: 'Пробуждение весны' },
+  { id: 'sage-sand', name: 'Sage & Sand', translation: 'Шалфей и песок' },
+  { id: 'olive-garden', name: 'Olive Garden', translation: 'Оливковый сад' },
+  { id: 'warm-clay', name: 'Warm Clay', translation: 'Тёплая глина' },
+  { id: 'forest-mist', name: 'Forest Mist', translation: 'Лесная дымка' },
+  { id: 'coastal-earth', name: 'Coastal Earth', translation: 'Прибрежная земля' },
+  { id: 'honey-moss', name: 'Honey & Moss', translation: 'Мёд и мох' },
+  { id: 'nordic-nature', name: 'Nordic Nature', translation: 'Северная природа' },
+  { id: 'terracotta-sage', name: 'Terracotta & Sage', translation: 'Терракота и шалфей' },
+  { id: 'mushroom-fern', name: 'Mushroom & Fern', translation: 'Грибы и папоротник' },
+  { id: 'apricot-meadow', name: 'Apricot Meadow', translation: 'Абрикосовый луг' },
 ];
 
 const storageKey = 'healthy-sound.palette';
