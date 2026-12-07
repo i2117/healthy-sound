@@ -13,7 +13,7 @@ const palettes = [
 
 const storageKey = 'healthy-sound.palette';
 
-export function setupPalettePicker(picker: HTMLElement, onChange: () => void): void {
+export function setupPalettePicker(picker: HTMLElement, onChange: (palette: CSSStyleDeclaration, id: string) => void): void {
   const trigger = picker.querySelector<HTMLButtonElement>('.palette-trigger')!;
   const menu = picker.querySelector<HTMLElement>('.palette-menu')!;
   const current = picker.querySelector<HTMLElement>('#palette-value')!;
@@ -21,10 +21,11 @@ export function setupPalettePicker(picker: HTMLElement, onChange: () => void): v
   const root = document.documentElement;
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
 
-  let selected = 0;
+  let selected = Math.max(0, palettes.findIndex((palette) => palette.id === root.dataset.palette));
   try {
     const saved = localStorage.getItem(storageKey);
-    selected = Math.max(0, palettes.findIndex((palette) => palette.id === saved));
+    const savedIndex = palettes.findIndex((palette) => palette.id === saved);
+    if (savedIndex !== -1) selected = savedIndex;
   } catch {
     // Use the default if the browser blocks storage.
   }
@@ -53,8 +54,9 @@ export function setupPalettePicker(picker: HTMLElement, onChange: () => void): v
     root.dataset.palette = palette.id;
     current.textContent = palette.name;
     options[selected].setAttribute('aria-checked', 'true');
-    themeColor.content = getComputedStyle(root).getPropertyValue('--palette-background').trim();
-    onChange();
+    const colors = getComputedStyle(root);
+    themeColor.content = colors.getPropertyValue('--palette-background').trim();
+    onChange(colors, palette.id);
   }
 
   function openMenu(index: number) {

@@ -8,7 +8,7 @@
   --muted: color-mix(in srgb, var(--palette-text) 82%, black);
   --accent: color-mix(in srgb, var(--palette-primary) 55%, black);
   --accent-deep: color-mix(in srgb, var(--palette-primary) 45%, black);
-  --palette-lightening: 1;
+  --palette-lightening: .57;
   --accent-wash: color-mix(in srgb, var(--palette-primary) calc(54% - 30% * var(--palette-lightening)), var(--surface));
   --accent-hover: color-mix(in srgb, var(--palette-primary) calc(66% - 30% * var(--palette-lightening)), var(--surface));
   --surface: color-mix(in srgb, white calc(58% * var(--palette-lightening)), var(--palette-background));

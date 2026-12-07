@@ -5,6 +5,7 @@ import { Player } from './browser/player.ts';
 import { startRecording } from './browser/recorder.ts';
 import { saveWav } from './browser/save.ts';
 import { amplitudeToDecibels, readGain } from './core/gain.ts';
+import { updateBrand } from './ui/brand.ts';
 import { setupPaletteLightening, setupPalettePicker } from './ui/palette-picker.ts';
 import { timecode, TrackView } from './ui/track-view.ts';
 import type { TrackId } from './browser/audio-messages.ts';
@@ -44,7 +45,10 @@ function redrawWaveforms() {
   views.forEach((track) => track.redrawWaveform());
 }
 setupPaletteLightening(get<HTMLInputElement>('palette-lightening'), get('palette-lightening-value'), redrawWaveforms);
-setupPalettePicker(get('palette-picker'), redrawWaveforms);
+setupPalettePicker(get('palette-picker'), (palette, id) => {
+  updateBrand(palette, id);
+  redrawWaveforms();
+});
 const exportSuffix: Record<TrackId, string> = {
   source: 'исходное', boosted: 'усиленное', inverted: 'усиленное-инвертированное', result: 'результат',
 };

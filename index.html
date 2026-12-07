@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-palette="lavender-field">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F8F9E9">
+    <meta name="theme-color" content="#F6F2FC">
     <meta name="description" content="Усиление, инверсия и сложение аудиодорожек на устройстве.">
-    <link rel="icon" type="image/svg+xml" href="/brand.svg">
+    <link rel="icon" type="image/png" href="/src/ui/brand.png">
     <title>Сила волны</title>
   </head>
   <body>
@@ -26,7 +26,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <h1 class="brand">
-          <img class="brand-mark" src="/brand.svg" width="40" height="40" alt="">
+          <img class="brand-mark" src="/src/ui/brand.png" width="40" height="40" alt="">
           <span>Сила волны</span>
         </h1>
         <div class="palette-controls">
@@ -35,7 +35,7 @@
               aria-controls="palette-menu" aria-labelledby="palette-caption palette-value">
               <span id="palette-caption">Палитра</span>
               <span class="palette-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span id="palette-value" lang="en">Fresh Meadow</span>
+              <span id="palette-value" lang="en">Lavender Field</span>
               <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
             </button>
             <div id="palette-menu" class="palette-menu" role="menu" aria-labelledby="palette-caption" hidden></div>
@@ -52,8 +52,8 @@
           </div>
           <div class="palette-lightening">
             <label for="palette-lightening">Высветление</label>
-            <input id="palette-lightening" type="range" min="0" max="100" value="100" aria-valuetext="100%">
-            <span id="palette-lightening-value" aria-hidden="true">100%</span>
+            <input id="palette-lightening" type="range" min="0" max="100" value="57" aria-valuetext="57%">
+            <span id="palette-lightening-value" aria-hidden="true">57%</span>
           </div>
         </div>
         <div class="topbar-actions">
