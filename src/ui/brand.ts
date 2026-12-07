@@ -6,7 +6,8 @@ const original = new Image();
 original.src = brandUrl;
 const raster = original.decode().then(() => {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 128;
+  canvas.width = 192;
+  canvas.height = Math.round(canvas.width * original.naturalHeight / original.naturalWidth);
   const context = canvas.getContext('2d', { willReadFrequently: true });
   if (!context) return null;
   context.imageSmoothingQuality = 'high';
@@ -39,23 +40,27 @@ export function updateBrand(styles: CSSStyleDeclaration, id: string): void {
   void raster.then((image) => {
     if (!image || activePalette !== id) return;
     const { context, source } = image;
-    const output = new ImageData(new Uint8ClampedArray(source.data), source.width, source.height);
-    const pixels = output.data;
-    for (let offset = 0; offset < pixels.length; offset += 4) {
-      // Map the original wave, petals and paper to the three colors, preserving their shading.
-      const brightness = 0.30 * pixels[offset] + 0.59 * pixels[offset + 1] + 0.11 * pixels[offset + 2];
-      const low = brightness < 133;
-      const start = low ? dark : middle;
-      const end = low ? middle : light;
-      const mix = low ? Math.max(0, (brightness - 35) / 98) : Math.min(1, (brightness - 133) / 111);
-      for (let channel = 0; channel < 3; channel++) {
-        pixels[offset + channel] = start[channel] + mix * (end[channel] - start[channel]);
-      }
-    }
-
+    const output = recolor(source, dark, middle, light);
     context.putImageData(output, 0, 0);
     const url = context.canvas.toDataURL('image/png');
     variants.set(id, url);
     showBrand(url);
   });
+}
+
+function recolor(source: ImageData, dark: number[], middle: number[], light: number[]): ImageData {
+  const output = new ImageData(new Uint8ClampedArray(source.data), source.width, source.height);
+  const pixels = output.data;
+  for (let offset = 0; offset < pixels.length; offset += 4) {
+    if (pixels[offset + 3] === 0) continue;
+    const brightness = 0.30 * pixels[offset] + 0.59 * pixels[offset + 1] + 0.11 * pixels[offset + 2];
+    const low = brightness < 133;
+    const start = low ? dark : middle;
+    const end = low ? middle : light;
+    const mix = low ? Math.max(0, (brightness - 35) / 98) : Math.min(1, (brightness - 133) / 111);
+    for (let channel = 0; channel < 3; channel++) {
+      pixels[offset + channel] = start[channel] + mix * (end[channel] - start[channel]);
+    }
+  }
+  return output;
 }
